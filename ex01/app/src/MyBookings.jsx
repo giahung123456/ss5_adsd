@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react';
+import { useEffect, useState } from 'react';
 
 const WEEKDAYS = ['Chủ Nhật', 'Thứ Hai', 'Thứ Ba', 'Thứ Tư', 'Thứ Năm', 'Thứ Sáu', 'Thứ Bảy'];
 
@@ -11,7 +11,7 @@ function formatDate(isoDate) {
   return `${weekday}, ${dd}/${mm}`;
 }
 
-export default function MyBookings({onBookRoom}) {
+export default function MyBookings({ onBookRoom }) {
   const [bookings, setBookings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -46,7 +46,7 @@ export default function MyBookings({onBookRoom}) {
     setCancellingId(id);
     setError('');
     try {
-      const response = await fetch(`/api/bookings/${id}/cancel`, {method: 'PATCH'});
+      const response = await fetch(`/api/bookings/${id}/cancel`, { method: 'PATCH' });
       if (!response.ok) {
         const result = await response.json().catch(() => ({}));
         throw new Error(result.error || 'Không thể hủy lịch');

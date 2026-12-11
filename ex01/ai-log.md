@@ -1,0 +1,14 @@
+# Nhật ký giao việc — Bài 01 (ex01/app)
+
+## 1. Lời giao đã dùng
+
+| Lần | Lời giao (chép nguyên văn) | Agent trả về gì | Bạn kiểm thế nào |
+|---|---|---|---|
+| 1 | Đối chiếu màn "Lịch của tôi" trong `ex01/app` với đủ 5 quyết định thiết kế trong `ex01/app/docs/design-decisions.md` và sửa lại toàn bộ các chỗ lệch (hiển thị dạng thẻ thay bảng, định dạng ngày "Thứ Hai, 14/12" và giờ "09:00–10:00", màu chính `#b3121b` cùng nút bo góc `8px`, xác nhận hủy trực tiếp trên thẻ bằng nút "Chắc chắn hủy" không dùng `confirm()`, và trạng thái trống có lời nhắn kèm nút "Đặt phòng"). Không sửa các màn khác. Sau khi sửa, chạy `npm run build` để kiểm tra. | Agent cập nhật `ex01/app/src/MyBookings.jsx` (chuyển từ bảng sang danh sách `.booking-card`, thêm hàm `formatDate`, dùng dấu `–` cho khung giờ, thêm trạng thái xác nhận inline với hai nút "Chắc chắn hủy" / "Giữ lại", thêm `.empty-state` với nút "Đặt phòng" nối vào `onBookRoom`) và gỡ phần CSS ghi đè `.booking-table`, `.btn-cancel` (`#1d4ed8`, `border-radius: 2px`) trong `ex01/app/src/styles.css`. `npm run build` thành công. | Chạy `npm run server` và `npm run dev`, mở `http://localhost:5190/`, vào màn "Lịch của tôi" kiểm tra đủ 5 quyết định: chụp ảnh trước sửa (`evidence/01-before-my-bookings.png`), chụp ảnh dạng thẻ sau sửa (`evidence/02-after-my-bookings-cards.png`), kiểm computed CSS màu `#b3121b` (`rgb(179, 18, 27)`) và `border-radius: 8px`, bấm "Hủy lịch" kiểm xác nhận inline (`evidence/03-after-inline-confirm.png`) và bấm "Giữ lại" để chắc chắn không hủy nhầm, rồi hủy hết 2 lịch để kiểm trạng thái trống (`evidence/04-after-empty-state.png`) và bấm nút "Đặt phòng" xác nhận chuyển đúng sang màn "Đặt phòng họp" (`evidence/05-after-empty-to-book-form.png`). |
+
+## 2. Một chỗ agent làm lệch hoặc làm thiếu
+
+- Lệch gì: Ở bản khởi tạo trước khi giao lại (do Nam giao dựng màn "Lịch của tôi" trong hội thoại mới mà không dẫn chiếu `docs/design-decisions.md`), mã nguồn bị lệch cả 5/5 quyết định: dùng bảng thay vì thẻ, hiển thị ngày dạng `2026-12-14` và giờ `09:00 - 10:00`, nút "Hủy" dùng màu xanh `#1d4ed8` bo góc `2px`, bấm "Hủy" xóa luôn không có bước xác nhận, và khi trống chỉ hiện dòng chữ `"Không có dữ liệu."` không có nút "Đặt phòng". Sau khi giao lại có dẫn chiếu rõ `docs/design-decisions.md`, không phát hiện chỗ lệch mới nào.
+- Phát hiện bằng cách nào: Mở trực tiếp màn "Lịch của tôi" trên trình duyệt ở `http://localhost:5190/`, đối chiếu từng mục một với 5 dòng trong `ex01/app/docs/design-decisions.md`, đọc computed CSS và bấm thử toàn bộ luồng hủy đến khi danh sách trống.
+- Đã xử lý và kiểm lại ra sao: Yêu cầu agent sửa đúng theo `ex01/app/docs/design-decisions.md`, chạy `npm run build` sạch lỗi, kiểm tra lại từng quyết định trên trình duyệt (bao gồm cả bấm "Giữ lại", hủy sạch 2 lịch để kiểm trạng thái trống, bấm nút "Đặt phòng") và lưu đầy đủ ảnh bằng chứng trước/sau trong `ex01/evidence/`.
+
